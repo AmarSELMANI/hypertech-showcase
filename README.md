@@ -1,8 +1,10 @@
 # HyperTech
 
-**An online store for PC parts in Algeria, with a builder that checks every part fits before you order.**
+**An online store for PC parts, with a builder that checks every part fits before the customer orders.**
 
-Buying parts one by one is risky: the wrong socket, a cooler too tall, a card too long. HyperTech lets customers build the whole PC on one page, refuses what doesn't fit and says why. Delivery is priced for each of the 58 wilayas, and customers pay on delivery.
+A PC part that doesn't fit often comes back as a return: the wrong socket, a cooler too tall, a card too long. In HyperTech, customers build the whole PC on one page, and the store refuses what doesn't fit and says why. The same idea suits any store whose products have to work together.
+
+The demo store delivers to Italy's 20 regions, to the door or to a pickup point. Customers see the delivery price before they order, and pay when the parcel arrives.
 
 ![The HyperTech store](screenshots/store.jpg)
 
@@ -26,15 +28,15 @@ Choose a case, then add the parts in eight steps. Each one drops into the drawin
 | The store (French, Arabic, English) | The admin panel (French) |
 |---|---|
 | Shop with search, and filters by brand and specification | Products, with a live preview of the store's card |
-| Cart and three-step checkout, cash on delivery | Orders, from received to delivered |
-| Order tracking with a number and a phone | Home page, categories, brands and info pages |
-| Light and dark themes, right to left in Arabic | Delivery prices, and team accounts with three roles |
+| Three-step checkout, with a delivery price for each region | Orders, from received to delivered |
+| Order tracking with the order number and a phone number from any country | Home page, categories, brands and info pages |
+| Light and dark themes, right to left in Arabic | Delivery prices and times by region, and team accounts with three roles |
 
 <p>
   <img src="screenshots/phone.jpg" width="24%" alt="The home page on a phone">
   <img src="screenshots/shop.jpg" width="24%" alt="The shop on a phone">
   <img src="screenshots/arabic.jpg" width="24%" alt="The shop in Arabic, right to left">
-  <img src="screenshots/checkout.jpg" width="24%" alt="Checkout with a complete build in the cart">
+  <img src="screenshots/checkout.jpg" width="24%" alt="Checkout: a complete build in the cart, with the delivery price for Sicily">
 </p>
 
 ![The product editor, with a live preview of the card](screenshots/editor.jpg)
@@ -47,7 +49,7 @@ Choose a case, then add the parts in eight steps. Each one drops into the drawin
 - **Orders and tracking attempts are limited** per connection, which makes guessing order numbers impractical.
 - **Visitors can't read orders.** The database itself enforces who sees what, through row level security.
 
-24 automated tests check the compatibility and database rules at every change, the latter on a real PostgreSQL engine.
+30 automated tests run at every change. They check the compatibility rules, the phone numbers and the database, which is tested on a real PostgreSQL engine.
 
 ## Built with
 
@@ -57,7 +59,7 @@ I also designed the brand: the logo, and the 13 category drawings that come aliv
 
 ## Known limits
 
-- **The live site is a demo.** It shows example products and doesn't save orders. Order tracking and the admin panel need a database, which isn't connected there.
+- **The live site is a demo.** It shows example products and prices, and doesn't save orders. Order tracking and the admin panel need a database, which isn't connected there.
 - No online payment yet.
 - The admin panel is in French only.
 
